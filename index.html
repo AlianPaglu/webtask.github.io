@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome My Love</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome {
+      text-align: center;
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    h1,
+    h2 {
+      color: white;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+    }
+
+    audio {
+      width: 100%;
+    }
+
+    a {
+      display: inline-block;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      text-decoration: none;
+      color: white;
+      background: #fe579c;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      background: #ff416c;
+      transform: scale(1.1);
+    }
+    .prompt {
+      color: white;
+      font-size: 1.4rem;
+      text-align: center;
+      animation: pulse 2s infinite;
+      margin-top: -20px;
+    }
+
+
+    /* Sticker styles */
+    .sticker {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .top-left {
+      top: 10px;
+      left: 10px;
+    }
+
+    .top-right {
+      top: 10px;
+      right: 10px;
+    }
+
+    .bottom-left {
+      bottom: 10px;
+      left: 10px;
+    }
+
+    .bottom-right {
+      bottom: 10px;
+      right: 10px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      a {
+        font-size: 1rem;
+        padding: 12px 24px;
+      }
+
+      .sticker {
+        width: 40px;
+        height: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="welcome">
+    <h1>💖 Welcome My Cutie Paglu Beta (Simmu) 💖</h1>
+    <h2>Hey I'm your 👽(Alien) Hear me 😙</h2>
+    <audio src="Surprise.m4a" controls></audio>
+    
+    <audio id="bgMusic" src="sweetBackground.mp3" autoplay loop muted></audio>
+    <h2 class="prompt">Babe Tap anywhere to hear my heart sing for you 💖</h2>
+    <a href="main.html">Surprise~> 💕</a>
+  </div>
+
+  <!-- Stickers in all corners -->
+  <img src="https://em-content.zobj.net/thumbs/240/apple/354/sparkling-heart_1f496.png" class="sticker top-left"
+    alt="Heart" />
+  <img src="https://em-content.zobj.net/thumbs/240/apple/354/hibiscus_1f33a.png" class="sticker top-right"
+    alt="Flower" />
+  <img src="https://em-content.zobj.net/thumbs/240/apple/354/kiss-mark_1f48b.png" class="sticker bottom-left"
+    alt="Kiss" />
+  <img src="https://em-content.zobj.net/thumbs/240/apple/354/teddy-bear_1f9f8.png" class="sticker bottom-right"
+    alt="Teddy" />
+
+  <script>
+    window.addEventListener("click", () => {
+      const audio = document.getElementById("bgMusic");
+      audio.muted = false;
+      audio.volume = 1.0;
+      audio.play();
+    }, { once: true });
+  </script>
+
+</body>
+
+</html>
