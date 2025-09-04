@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Love 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffe6f0, #fff0f5);
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1.top-line {
+      font-size: 28px;
+      color: #d63384;
+      margin-bottom: 30px;
+    }
+
+    .main-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .photo-row,
+    .audio-row {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .photo-box,
+    .audio-box {
+      width: 250px;
+    }
+
+    .photo-box img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .oval-base {
+      margin-top: -20px;
+      width: 100%;
+      height: 40px;
+      background: #ffccd5;
+      border-radius: 50%;
+    }
+
+    .caption {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #6c757d;
+    }
+
+    .audio-box audio {
+      width: 100%;
+      border: 2px solid #ff99c8;
+      border-radius: 12px;
+      background-color: #fff0f5;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .button-wrapper {
+      position: relative;
+      display: inline-block;
+
+    }
+
+    #loveBtn {
+      padding: 16px 32px;
+      font-size: 20px;
+      background-color: pink;
+      border: none;
+      border-radius: 24px;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+
+    #heartContainer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .emoji-pop {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp 1s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(1.5);
+      }
+    }
+
+    @media (min-width: 768px) {
+
+      .photo-row,
+      .audio-row {
+        flex-direction: row;
+        justify-content: center;
+      }
+
+      .photo-box,
+      .audio-box {
+        width: 300px;
+      }
+
+      h1.top-line {
+        font-size: 36px;
+      }
+
+      .audio-box audio {
+        width: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 class="top-line">"You are my Cutie Pie😘Love you so much meri paglu beta 💖"</h1>
+
+  <div class="main-section">
+    <div class="photo-row">
+      <div class="photo-box">
+        <img src="tedddy2.jpeg" alt="Teddy">
+        <div class="oval-base"></div>
+        <p class="caption">"This is for you my cutie❤️ cute baby ke liye cute teddy🧸"</p>
+      </div>
+
+      <div class="photo-box">
+        <img src="gulabJamun.jpeg" alt="Gulab Jamun">
+        <div class="oval-base"></div>
+        <p class="caption">"Paglu beta ye lo apna favourite gulab jamun kha lo🤤 🍮"</p>
+      </div>
+    </div>
+
+    <div class="audio-row">
+      <div class="audio-box">
+        <audio src="last.mp3" controls></audio>
+      </div>
+      <div>
+        <p>Ye dono song tere liye gaya hai miane😙</p>
+
+      </div>
+      <div class="audio-box">
+        <audio src="Simmu3.m4a" controls></audio>
+      </div>
+    </div>
+    <div class="photo-box">
+      <img src="ritik.png" alt="Gulab Jamun">
+      <div class="oval-base"></div>
+
+    </div>
+    <div class="button-wrapper">
+      <button id="loveBtn">Kiss Me 😘</button>
+      <div id="heartContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById("loveBtn");
+    const container = document.getElementById("heartContainer");
+
+    btn.addEventListener("click", () => {
+      const btnRect = btn.getBoundingClientRect();
+
+      for (let i = 0; i < 6; i++) {
+        const emoji = document.createElement("div");
+        emoji.className = "emoji-pop";
+        emoji.textContent = "😘";
+
+        const spread = Math.random() * btn.offsetWidth - btn.offsetWidth / 2;
+        emoji.style.left = `${btn.offsetLeft + btn.offsetWidth / 2 + spread}px`;
+        emoji.style.top = `${btn.offsetTop}px`;
+
+        container.appendChild(emoji);
+
+        setTimeout(() => {
+          emoji.remove();
+        }, 1000);
+      }
+    });
+  </script>
+</body>
+
+</html>
